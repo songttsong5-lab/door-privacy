@@ -1,44 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy Policy for Door / 门.">
-  <title>Privacy Policy - Door</title>
+  <meta
+    name="description"
+    content="Door / 门应用隐私政策。Privacy Policy for the Door app."
+  >
+  <meta name="color-scheme" content="light dark">
+  <title>隐私政策 / Privacy Policy - Door</title>
   <style>
     :root {
       color-scheme: light;
-      --text: #202124;
-      --muted: #5f6368;
-      --border: #dadce0;
-      --link: #0b57d0;
-      --background: #ffffff;
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --link: #1d4ed8;
+      --focus: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.72;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    header,
+    main,
+    footer {
+      width: min(100% - 32px, 880px);
+      margin-inline: auto;
+    }
+
+    header {
+      padding: 48px 0 24px;
     }
 
     main {
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 40px 20px 56px;
+      padding-bottom: 48px;
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--text);
+      line-height: 1.3;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-size: 32px;
-      line-height: 1.2;
+      font-size: clamp(30px, 7vw, 44px);
+      letter-spacing: -0.02em;
     }
 
     h2 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 32px);
+    }
+
+    h3 {
       margin: 32px 0 10px;
       font-size: 20px;
-      line-height: 1.3;
     }
 
     p,
@@ -46,71 +105,462 @@
       font-size: 16px;
     }
 
-    .meta {
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
+    ul {
+      padding-left: 24px;
+    }
+
+    li + li {
+      margin-top: 8px;
     }
 
     a {
       color: var(--link);
+      font-weight: 600;
       overflow-wrap: anywhere;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      border-radius: 3px;
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .subtitle,
+    .meta,
+    .section-intro {
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+      margin: 28px 0 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .meta p {
+      margin: 0;
+    }
+
+    .language-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .language-nav a {
+      display: inline-block;
+      min-width: 96px;
+      padding: 10px 16px;
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .language-nav a:first-child {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .policy {
+      margin-top: 24px;
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 12px 36px rgb(15 23 42 / 7%);
+    }
+
+    .policy + .policy {
+      margin-top: 32px;
+    }
+
+    .policy-title {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-title p {
+      margin-bottom: 0;
+    }
+
+    .notice {
+      margin: 20px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding-top: 32px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .language-nav a {
+        flex: 1;
+      }
+
+      .policy {
+        border-radius: 12px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --background: #020617;
+        --surface: #0f172a;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --primary: #93c5fd;
+        --link: #bfdbfe;
+        --focus: #fbbf24;
+      }
+
+      .language-nav a:first-child {
+        background: #dbeafe;
+        color: #172554;
+      }
+
+      .policy {
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      :root {
+        --background: #ffffff;
+        --surface: #ffffff;
+        --text: #000000;
+        --muted: #333333;
+        --border: #999999;
+        --link: #000000;
+      }
+
+      header,
+      main,
+      footer {
+        width: 100%;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .skip-link,
+      .language-nav {
+        display: none;
+      }
+
+      .policy {
+        break-inside: avoid;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      a {
+        font-weight: inherit;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy</h1>
+  <a class="skip-link" href="#main-content">跳到正文 / Skip to content</a>
+
+  <header>
+    <h1>隐私政策 / Privacy Policy</h1>
+    <p class="subtitle">Door / 门 · app.door.chat</p>
 
     <div class="meta">
-      <p><strong>App name:</strong> Door / 门</p>
-      <p><strong>Package name:</strong> app.door.chat</p>
-      <p><strong>Effective date:</strong> June 17, 2026</p>
+      <p><strong>开发者 / Developer:</strong> songttsong5-lab</p>
+      <p><strong>生效日期 / Effective:</strong> 2026-06-17</p>
+      <p><strong>更新日期 / Updated:</strong> 2026-07-29</p>
+      <p><strong>版本 / Version:</strong> 2.0</p>
     </div>
 
-    <h2>Advertising</h2>
-    <p>
-      This app uses Google AdMob to display ads. Google and its partners may
-      collect device information, advertising identifiers, approximate location,
-      ad interaction data, and usage data to provide, personalize, measure, and
-      prevent fraud in ads.
-    </p>
+    <nav class="language-nav" aria-label="语言选择 / Language selection">
+      <a href="#zh">中文</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </header>
 
-    <h2>Consent Management</h2>
-    <p>
-      This app uses Google User Messaging Platform to collect and manage consent
-      choices in regions where consent is required. Users in applicable regions
-      can manage ad privacy choices in the app from: 我的 -&gt; 广告隐私.
-    </p>
+  <main id="main-content">
+    <article class="policy" id="zh" lang="zh-CN">
+      <div class="policy-title">
+        <h2>Door 隐私政策</h2>
+        <p class="section-intro">
+          本政策说明 Door 如何访问、使用、共享、保存和保护与您有关的信息。
+          使用远程模型或广告功能时，相关第三方也可能依照其政策处理数据。
+        </p>
+      </div>
 
-    <h2>Local Data</h2>
-    <p>
-      Chat data, character data, settings, and conversation history are stored
-      locally on the user's device unless the user explicitly uses features that
-      send data to external services.
-    </p>
+      <h3>1. 本地数据</h3>
+      <p>
+        聊天内容、对话历史、角色数据、应用设置、模型配置、远程服务地址和
+        API 密钥等数据存储在您设备的应用私有目录或本地偏好设置中。
+        Door 不要求创建应用账户，也不会自动把本地聊天上传到开发者的服务器。
+      </p>
 
-    <h2>Third-party Services</h2>
-    <ul>
-      <li>Google AdMob</li>
-      <li>Google User Messaging Platform</li>
-    </ul>
+      <h3>2. 远程模型模式</h3>
+      <div class="notice">
+        <p>
+          仅当您主动选择并配置“远程模型”时，Door 才会把生成回复所需的数据
+          发送到您选择的远程服务。
+        </p>
+      </div>
+      <p>发送的数据可能包括：</p>
+      <ul>
+        <li>您输入的消息；</li>
+        <li>角色设定、系统提示词和为生成回复而选取的对话历史；</li>
+        <li>模型名称和生成参数；</li>
+        <li>用于访问该服务的 API 密钥。</li>
+      </ul>
+      <p>
+        请求由您的设备直接发送到您配置的兼容服务地址，不经过 Door 的中转账户服务。
+        远程服务提供方会依据其自身的隐私政策和保存规则处理这些数据。
+        请仅使用您信任的服务、阅读其隐私政策，并优先配置 HTTPS 地址。
+      </p>
 
-    <h2>Google Policies</h2>
-    <p>
-      Google Privacy Policy:
-      <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>
-    </p>
-    <p>
-      How Google uses data from partner apps:
-      <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>
-    </p>
+      <h3>3. 广告和同意管理</h3>
+      <p>
+        Door 使用 Google AdMob 展示广告，并使用 Google User Messaging Platform
+        （UMP）在适用地区收集和管理广告同意选择。Google Mobile Ads SDK
+        可能自动收集并与 Google 共享以下数据：
+      </p>
+      <ul>
+        <li>IP 地址（可能用于推断大致位置）；</li>
+        <li>用户与产品的互动，例如应用启动、点击、视频观看和广告互动；</li>
+        <li>诊断信息，例如应用启动时间、卡顿或崩溃相关信息；</li>
+        <li>设备或其他标识符，例如广告 ID、应用集 ID 及相关设备标识符。</li>
+      </ul>
+      <p>
+        这些数据用于广告投放与个性化、分析衡量和防止欺诈。Google 表示，
+        Mobile Ads SDK 会在传输过程中使用 TLS 加密数据。适用地区的用户可以在
+        Door 的“我的 → 广告隐私”中重新管理同意选择。
+      </p>
 
-    <h2>Contact</h2>
-    <p>
-      For privacy questions, contact the app developer.
-    </p>
+      <h3>4. 保存和删除</h3>
+      <p>
+        本地数据会保留在您的设备上，直至您在应用提供相应入口时删除相关内容、
+        清除 Door 的应用数据，或卸载 Door。清除应用数据或卸载应用通常会移除
+        Door 应用私有目录中的聊天、设置、API 密钥和缓存文件；设备备份或操作系统
+        功能可能另有处理。
+      </p>
+      <p>
+        Door 无法替您删除 Google 或您所选远程模型服务已经处理的数据。
+        如需了解或请求删除此类数据，请按照相应服务提供方的隐私政策与其联系。
+      </p>
+
+      <h3>5. 数据安全</h3>
+      <p>
+        Door 使用 Android 应用沙箱保护本地应用数据；内置外部服务使用平台支持的
+        HTTPS/TLS 传输。若您配置自定义远程地址，其传输安全取决于该地址和服务提供方，
+        因此请使用 HTTPS，并妥善保管 API 密钥。任何存储或传输方式都无法保证绝对安全。
+      </p>
+
+      <h3>6. 第三方政策</h3>
+      <ul>
+        <li>
+          <a href="https://policies.google.com/privacy">Google 隐私权政策</a>
+        </li>
+        <li>
+          <a href="https://policies.google.com/technologies/partner-sites">
+            Google 如何使用来自使用其服务的应用或网站的信息
+          </a>
+        </li>
+      </ul>
+
+      <h3>7. 儿童隐私</h3>
+      <p>
+        Door 并非专门面向儿童设计。若您认为儿童在未经适当同意的情况下提供了
+        个人信息，请通过下方联系方式告知开发者。
+      </p>
+
+      <h3>8. 政策更新</h3>
+      <p>
+        本政策可能因功能、第三方服务或法律要求的变化而更新。
+        更新后的版本会发布在本页面，并在页面顶部标明新的更新日期。
+      </p>
+
+      <h3>9. 联系开发者</h3>
+      <p>
+        开发者：songttsong5-lab。对于隐私问题、更正或删除请求，请通过公开的
+        <a href="https://github.com/songttsong5-lab/door-privacy/issues">
+          Door 隐私问题提交入口
+        </a>
+        联系开发者。提交时请勿公开粘贴 API 密钥、完整聊天记录或其他敏感信息。
+      </p>
+    </article>
+
+    <article class="policy" id="en" lang="en">
+      <div class="policy-title">
+        <h2>Door Privacy Policy</h2>
+        <p class="section-intro">
+          This policy explains how Door accesses, uses, shares, retains, and
+          protects information related to you. Third parties may also process
+          data under their own policies when you use advertising or a remote model.
+        </p>
+      </div>
+
+      <h3>1. Local Data</h3>
+      <p>
+        Chats, conversation history, character data, app settings, model
+        configuration, remote service URLs, and API keys are stored in your
+        device's app-private storage or local preferences. Door does not require
+        an app account and does not automatically upload local chats to the
+        developer's servers.
+      </p>
+
+      <h3>2. Remote Model Mode</h3>
+      <div class="notice">
+        <p>
+          Door sends data needed to generate a response to a remote service only
+          when you actively select and configure Remote Model mode.
+        </p>
+      </div>
+      <p>Data sent may include:</p>
+      <ul>
+        <li>Messages you enter;</li>
+        <li>
+          Character instructions, system prompts, and conversation history
+          selected as context for the response;
+        </li>
+        <li>The model name and generation parameters; and</li>
+        <li>The API key used to access the service.</li>
+      </ul>
+      <p>
+        Requests go directly from your device to the compatible service endpoint
+        you configure and do not pass through a Door intermediary account
+        service. The remote provider processes this data under its own privacy
+        and retention terms. Use only providers you trust, review their privacy
+        policies, and prefer HTTPS endpoints.
+      </p>
+
+      <h3>3. Advertising and Consent Management</h3>
+      <p>
+        Door uses Google AdMob to display ads and Google User Messaging Platform
+        (UMP) to collect and manage advertising consent choices where required.
+        The Google Mobile Ads SDK may automatically collect and share the
+        following data with Google:
+      </p>
+      <ul>
+        <li>IP address, which may be used to estimate general location;</li>
+        <li>
+          User product interactions, such as app launches, taps, video views,
+          and ad interactions;
+        </li>
+        <li>
+          Diagnostic information, such as app launch time and information
+          related to hangs or crashes; and
+        </li>
+        <li>
+          Device or other identifiers, such as advertising ID, app set ID, and
+          related device identifiers.
+        </li>
+      </ul>
+      <p>
+        This data is used for advertising and personalization, analytics and
+        measurement, and fraud prevention. Google states that the Mobile Ads SDK
+        encrypts data in transit using TLS. Users in applicable regions can
+        revisit their choices in Door under “我的 (Profile) → 广告隐私 (Ad Privacy).”
+      </p>
+
+      <h3>4. Retention and Deletion</h3>
+      <p>
+        Local data remains on your device until you delete the related content
+        where Door provides that option, clear Door's app data, or uninstall
+        Door. Clearing app data or uninstalling the app generally removes chats,
+        settings, API keys, and cached files from Door's app-private storage.
+        Device backups or operating-system features may handle copies separately.
+      </p>
+      <p>
+        Door cannot delete data already processed by Google or by a remote model
+        provider you select. To learn about or request deletion of that data,
+        contact the relevant provider under its privacy policy.
+      </p>
+
+      <h3>5. Data Security</h3>
+      <p>
+        Door uses the Android application sandbox to protect local app data.
+        Built-in external services use platform-supported HTTPS/TLS transport.
+        If you configure a custom remote endpoint, its transport security depends
+        on that endpoint and provider; use HTTPS and protect your API key.
+        No storage or transmission method can guarantee absolute security.
+      </p>
+
+      <h3>6. Third-party Policies</h3>
+      <ul>
+        <li>
+          <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+        </li>
+        <li>
+          <a href="https://policies.google.com/technologies/partner-sites">
+            How Google uses information from apps or sites that use its services
+          </a>
+        </li>
+      </ul>
+
+      <h3>7. Children's Privacy</h3>
+      <p>
+        Door is not specifically designed for children. If you believe a child
+        has provided personal information without appropriate consent, notify
+        the developer through the contact method below.
+      </p>
+
+      <h3>8. Changes to This Policy</h3>
+      <p>
+        This policy may change when app features, third-party services, or legal
+        requirements change. The revised policy will be posted on this page with
+        a new updated date at the top.
+      </p>
+
+      <h3>9. Contact the Developer</h3>
+      <p>
+        Developer: songttsong5-lab. For privacy questions, correction requests,
+        or deletion requests, use the public
+        <a href="https://github.com/songttsong5-lab/door-privacy/issues">
+          Door privacy inquiry form
+        </a>.
+        Do not publicly post API keys, complete chat logs, or other sensitive
+        information in an issue.
+      </p>
+    </article>
   </main>
+
+  <footer>
+    <p>Door / 门 · app.door.chat · Last updated 2026-07-29</p>
+  </footer>
 </body>
 </html>
